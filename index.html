@@ -63,19 +63,16 @@ input{flex:1;padding:14px 18px;border:1px solid #ddd2bf;border-radius:999px;font
 <div class="chat-head"><button class="back" onclick="closeChat()">← 返回</button><div class="avatar">郑</div><div><b>郑旭锦的分身</b><small>秘书 Muse 代答 · 依据他写下的生活与想法</small></div></div>
 <div class="msgs" id="msgs"></div>
 <div class="inputbar"><div class="inputrow"><input id="q" placeholder="聊点什么…（回车发送）" onkeydown="if(event.key==='Enter')send()"><button class="send" onclick="send()">发送</button></div>
-<div class="note">原型演示：预置示例回答。正式版先检索文章再答并附出处；私事不答，转本人。</div></div>
+<div class="note">依据他公开写下的 325 篇博客代答并附出处；答不上或太私人的，记下转本人。</div></div>
 </div>
 <script>
 const msgs=document.getElementById('msgs');
 function add(t,c,s){const d=document.createElement('div');d.className='msg '+c;d.textContent=t;if(s){const e=document.createElement('div');e.className='src';e.textContent=s;d.appendChild(e)}msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight}
-function answer(q){
- if(/折腾|爱好|平时/.test(q))return['爱折腾 NAS、家庭网络和建站，照片备份、路由分流这些能玩一整天。工作之外，这就是我的乐子。','依据：想法与折腾'];
- if(/网站|为什么建/.test(q))return['想留个自己的地方，记生活和想法。工作只是生活一小部分，这个站记剩下的大部分。','依据：首页'];
- if(/工作|做什么|金具|产品/.test(q))return['在乐清做电力金具外贸，变电金具和管母线硬件是强项。产品报价去公司官网，这里聊人。','依据：工作，简单提一句'];
- if(/价|多少钱|家庭|孩子|老婆|电话|住址/.test(q))return['这个太私人/涉及报价，我不能代答，已转给本人。',''];
- return['这个我还没写过，不乱编。已记下转给本人；也可以聊聊生活、折腾和想法。',''];
-}
-function ask(q){add(q,'me');const[a,s]=answer(q);setTimeout(()=>add(a,'ai',s),350)}
+async function ask(q){add(q,'me');const wait=document.createElement('div');wait.className='msg ai';wait.textContent='想一想…';msgs.appendChild(wait);msgs.scrollTop=msgs.scrollHeight;
+ try{const r=await fetch('/api/chat',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({q})});const d=await r.json();wait.remove();
+  const src=(d.sources||[]).map(x=>'《'+x.title+'》'+x.date).join(' · ');
+  add(d.answer||'答不上来，稍后再试。','ai',src?'依据：'+src:'');
+ }catch(e){wait.textContent='网络不太顺，稍后再问我。'}}
 function send(){const i=document.getElementById('q'),q=i.value.trim();if(!q)return;i.value='';ask(q)}
 function openChat(q){home.style.display='none';chat.style.display='flex';
  if(!msgs.children.length)add('你好，我是郑旭锦的分身。他不在时我陪你聊聊——生活、想法、折腾都行，太私人的转给他本人。','ai');
