@@ -87,11 +87,11 @@ messages: [
 ],
 }),
 });
-if (!r.ok) throw new Error('model ' + r.status);
+if (!r.ok) throw new Error('model ' + r.status + ' ' + (await r.text()).slice(0,200));
 const d = await r.json();
 answer = (d.choices?.[0]?.message?.content || '').trim();
 } catch (e) {
-const logged = await logForward(env, q, 'model-error');
+const logged = await logForward(env, q, 'model-error: ' + String(e && e.message || e).slice(0,300));
 return json({ answer: '我这边一时答不上来，' + (logged? '已经记下转给本人了。': '稍后再试试。'), sources: [], forwarded: logged});
 }
 
