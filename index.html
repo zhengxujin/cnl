@@ -1,0 +1,93 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CNL Moments — 郑旭锦</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,"Songti SC","PingFang SC",serif;color:#2b2620;background:#faf7f2}
+.wrap{max-width:760px;margin:0 auto;padding:32px 22px 70px}
+nav{display:flex;justify-content:space-between;align-items:center;font-family:-apple-system,"PingFang SC",sans-serif}
+.logo{font-weight:800;letter-spacing:.04em}.nav a{color:#8a7f70;text-decoration:none;margin-left:18px;font-size:14px}
+.hero{padding:28px 0 32px;border-bottom:1px solid #e8e0d4}
+.kicker{color:#b07d4f;font-family:-apple-system,sans-serif;font-size:11px;letter-spacing:.18em;font-weight:700}
+h1{font-size:26px;line-height:1.35;margin:10px 0;font-weight:600}
+.sub{color:#6f6455;line-height:1.75;font-size:15px;margin:0}
+.ask{margin-top:20px;background:#2b2620;color:#f3ece2;border-radius:18px;padding:26px;font-family:-apple-system,"PingFang SC",sans-serif}
+.ask p{margin:0 0 16px;line-height:1.7;color:#d8ccbc}.ask b{color:#fff}
+.ask button{width:100%;padding:16px;border:0;border-radius:12px;background:#b07d4f;color:#fff;font-size:16px;font-weight:700;cursor:pointer}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{border:1px solid #57493a;color:#e6dac8;background:transparent;border-radius:999px;padding:7px 13px;cursor:pointer;font-size:13px}
+h2{margin:44px 0 6px;font-size:20px;font-weight:600}
+.hint{color:#a2947f;font-size:13px;font-family:-apple-system,sans-serif;margin-bottom:16px}
+.post{padding:20px 2px;border-bottom:1px solid #ece4d6}
+.post b{font-size:18px;font-weight:600}.post p{color:#6f6455;margin:7px 0 0;line-height:1.75;font-size:15px}
+.meta{color:#b3a48d;font-size:12px;margin-top:8px;font-family:-apple-system,sans-serif;letter-spacing:.06em}
+.tag{color:#b07d4f;font-weight:700}
+footer{color:#a2947f;font-size:13px;margin-top:40px;line-height:1.8;font-family:-apple-system,sans-serif}
+#chat{display:none;height:100dvh;flex-direction:column;background:#faf7f2;font-family:-apple-system,"PingFang SC",sans-serif}
+.chat-head{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid #e8e0d4;background:#fffdf9}
+.back{border:0;background:#f1e9db;border-radius:10px;padding:9px 13px;cursor:pointer}
+.avatar{width:38px;height:38px;border-radius:50%;background:#b07d4f;color:#fff;display:grid;place-items:center;font-weight:800}
+.chat-head small{color:#8a7f70;display:block}
+.msgs{flex:1;overflow:auto;padding:24px 18px;max-width:720px;width:100%;margin:0 auto}
+.msg{max-width:82%;padding:12px 16px;border-radius:16px;line-height:1.7;margin:0 0 12px;white-space:pre-wrap;font-size:15px}
+.ai{background:#fff;border:1px solid #ece4d6;border-bottom-left-radius:4px}
+.me{background:#2b2620;color:#fff;margin-left:auto;border-bottom-right-radius:4px}
+.src{font-size:12px;color:#b07d4f;margin-top:8px}
+.inputbar{border-top:1px solid #e8e0d4;padding:14px 18px;background:#fffdf9}
+.inputrow{max-width:720px;margin:0 auto;display:flex;gap:10px}
+input{flex:1;padding:14px 18px;border:1px solid #ddd2bf;border-radius:999px;font-size:15px;outline:none;background:#fff}
+.send{border:0;background:#b07d4f;color:#fff;border-radius:999px;padding:0 24px;font-weight:700;cursor:pointer}
+.note{max-width:720px;margin:8px auto 0;color:#b3a48d;font-size:12px;text-align:center}
+</style></head><body>
+<div id="home" class="wrap">
+<nav><div class="logo">CNL Moments</div><div class="nav"><a href="#life">生活</a><a href="#notes">想法</a><a href="#" onclick="openChat();return false">问分身</a></div></nav>
+<section class="hero">
+<div class="kicker">YUEQING · 记录生活与想法</div>
+<h1>记生活，也记想法。</h1>
+<p class="sub">我是郑旭锦，在乐清。白天做电力金具外贸，其余时间陪家人、折腾 NAS 和网络、想些有的没的。这个站不卖东西，就是一个真实的人留下的痕迹。</p>
+<div class="ask">
+<p><b>找不到我？先问我的分身。</b><br>它读过我写下的生活和想法，替我聊聊；答不了的、太私人的，会转给我本人。</p>
+<button onclick="openChat()">和我的分身聊聊 →</button>
+<div class="chips">
+<button class="chip" onclick="openChat('你平时喜欢折腾什么？')">你平时喜欢折腾什么？</button>
+<button class="chip" onclick="openChat('为什么建这个网站？')">为什么建这个网站？</button>
+<button class="chip" onclick="openChat('你做什么工作？')">你做什么工作？</button>
+</div></div>
+</section>
+
+<h2 id='archive'>素錦齋 · 旧博客</h2><div class='hint'>从 WordPress 迁来的 325 篇，2005–2026 · <a href='archive.html' style='color:#b07d4f'>看全部存档 →</a></div><div class='post'><b><a href='posts/1553-e9-85-8d-e5-81-b6.html' style='color:inherit;text-decoration:none'>配偶</a></b><p>我梦到你了， 放了个长假， 睡在同一榻上， 问我怎么没枕巾， 我说这是我自己的。 没事，你安心睡。 虽然什么都做不了， 什么都不能做。 但我握着你的手， 平静而满足。</p><div class='meta'><span class='tag'>素錦齋</span> · 2026-05-12</div></div><div class='post'><b><a href='posts/1546-e6-88-91-e7-9a-84-e4-bd-99-e7-94-9f.html' style='color:inherit;text-decoration:none'>我的余生</a></b><p>我很痛苦， 对于婚姻，对于生活， 我看不到希望和未来。 天亮等天黑， 酒精、尼古丁麻醉， 头痛欲裂，全身无力， 还要坚持多久， 结束毫无意义的人生。</p><div class='meta'><span class='tag'>素錦齋</span> · 2020-03-09</div></div><div class='post'><b><a href='posts/1540-e3-80-8a-e9-9d-99-e9-9d-99-e7-9a-84-e6-83-b3-e4-bd-a0-e3-80-.html' style='color:inherit;text-decoration:none'>《静静的想你》</a></b><p>我一个人呆着静静的想你夜晚回家的车灯忽远忽近似思念四处蔓延看到的是你的笑容调皮可爱还有时不时出的馊主意最是拿你没办法 一声声轻轻的呼唤如同雨点低落心田细软，绵长你是我千年的等待我是你永恒的守护几世轮回的重逢相遇百年执手的</p><div class='meta'><span class='tag'>素錦齋</span> · 2019-12-16</div></div><div class='post'><b><a href='posts/1537-e3-80-8a-e5-bf-98-e4-ba-86-e3-80-8b.html' style='color:inherit;text-decoration:none'>《忘了》</a></b><p>忘了名字，忘了故事，拽着发黄的一张纸。 忘了时间，忘了地方，呢喃反复的两个字。 忘了活着，或已死去，擦了又写的三生三世。</p><div class='meta'><span class='tag'>素錦齋</span> · 2019-12-14</div></div><div class='post'><b><a href='posts/1520-e8-ae-b0-e5-9c-a85-1-e5-90-8e.html' style='color:inherit;text-decoration:none'>记在5.1后</a></b><p>生活乱了，心也乱了。要记点什么的时候，无从下手。每日的无所适从，不是我原有的样子。浑浑噩噩的日夜颠倒，却已成常态。 正如命运将我推到这路口，或将是一次无悔无助的煎熬。我能奢求佛宽恕慈悲让我幸运这一次吗？ 余生……已无几多</p><div class='meta'><span class='tag'>素錦齋</span> · 2019-07-06</div></div><h2 id="life">生活琐事</h2><div class="hint">主体内容 · 家人、日常、感受</div>
+<div class="post"><b>陪孩子、看海、过日子（示例占位）</b><p>周末的琐碎、家人的日常、偶尔的感慨——真实生活写在这里，分身才像本人。</p><div class="meta"><span class="tag">生活</span> · 待写</div></div>
+<div class="post"><b>人到中年，时间都去哪了（示例占位）</b><p>想法和感受，不讲大道理，就是自己的体会。</p><div class="meta"><span class="tag">感受</span> · 待写</div></div>
+
+<h2 id="notes">想法与折腾</h2><div class="hint">技术爱好 · NAS、网络、建站</div>
+<div class="post"><b>I Built My Personal Site With Astro &amp; Cloudflare Pages</b><p>用 Astro 建个人站、部署到 Cloudflare Pages 的过程。</p><div class="meta"><span class="tag">建站</span> · 2026</div></div>
+<div class="post"><b>NAS 与家庭网络折腾记（待写）</b><p>照片备份、路由、域名——爱折腾的人的快乐。</p><div class="meta"><span class="tag">技术</span> · 规划中</div></div>
+
+<h2>工作，简单提一句</h2><div class="hint">只占一小部分 · 不挂产品、不写目录</div>
+<div class="post"><b>我在乐清做电力金具外贸</b><p>变电金具和管母线硬件是强项。产品和报价去公司官网，这里只聊人。</p><div class="meta"><span class="tag">工作</span> · 一行带过</div></div>
+
+<footer>CNL Moments · 郑旭锦的个人站<br>旧博客存档见上 · 公司信息见 EUODO 官网</footer>
+</div>
+
+<div id="chat">
+<div class="chat-head"><button class="back" onclick="closeChat()">← 返回</button><div class="avatar">郑</div><div><b>郑旭锦的分身</b><small>秘书 Muse 代答 · 依据他写下的生活与想法</small></div></div>
+<div class="msgs" id="msgs"></div>
+<div class="inputbar"><div class="inputrow"><input id="q" placeholder="聊点什么…（回车发送）" onkeydown="if(event.key==='Enter')send()"><button class="send" onclick="send()">发送</button></div>
+<div class="note">原型演示：预置示例回答。正式版先检索文章再答并附出处；私事不答，转本人。</div></div>
+</div>
+<script>
+const msgs=document.getElementById('msgs');
+function add(t,c,s){const d=document.createElement('div');d.className='msg '+c;d.textContent=t;if(s){const e=document.createElement('div');e.className='src';e.textContent=s;d.appendChild(e)}msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight}
+function answer(q){
+ if(/折腾|爱好|平时/.test(q))return['爱折腾 NAS、家庭网络和建站，照片备份、路由分流这些能玩一整天。工作之外，这就是我的乐子。','依据：想法与折腾'];
+ if(/网站|为什么建/.test(q))return['想留个自己的地方，记生活和想法。工作只是生活一小部分，这个站记剩下的大部分。','依据：首页'];
+ if(/工作|做什么|金具|产品/.test(q))return['在乐清做电力金具外贸，变电金具和管母线硬件是强项。产品报价去公司官网，这里聊人。','依据：工作，简单提一句'];
+ if(/价|多少钱|家庭|孩子|老婆|电话|住址/.test(q))return['这个太私人/涉及报价，我不能代答，已转给本人。',''];
+ return['这个我还没写过，不乱编。已记下转给本人；也可以聊聊生活、折腾和想法。',''];
+}
+function ask(q){add(q,'me');const[a,s]=answer(q);setTimeout(()=>add(a,'ai',s),350)}
+function send(){const i=document.getElementById('q'),q=i.value.trim();if(!q)return;i.value='';ask(q)}
+function openChat(q){home.style.display='none';chat.style.display='flex';
+ if(!msgs.children.length)add('你好，我是郑旭锦的分身。他不在时我陪你聊聊——生活、想法、折腾都行，太私人的转给他本人。','ai');
+ if(q)ask(q);document.getElementById('q').focus()}
+function closeChat(){chat.style.display='none';home.style.display='block'}
+const home=document.getElementById('home'),chat=document.getElementById('chat');
+</script></body></html>
