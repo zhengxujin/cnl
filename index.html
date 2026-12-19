@@ -71,7 +71,7 @@ input{flex:1;padding:14px 18px;border:1px solid #ddd2bf;border-radius:999px;font
 const msgs=document.getElementById('msgs');
 function add(t,c,s){const d=document.createElement('div');d.className='msg '+c;d.textContent=t;if(s){const e=document.createElement('div');e.className='src';e.textContent=s;d.appendChild(e)}msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight}
 async function ask(q){add(q,'me');const wait=document.createElement('div');wait.className='msg ai';wait.textContent='想一想…';msgs.appendChild(wait);msgs.scrollTop=msgs.scrollHeight;
- try{const r=await fetch('/api/chat',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({q})});const d=await r.json();wait.remove();
+ try{const ctl=new AbortController();setTimeout(()=>ctl.abort(),12000);const r=await fetch('/api/chat',{method:'POST',signal:ctl.signal,headers:{'content-type':'application/json'},body:JSON.stringify({q})});const d=await r.json();wait.remove();
   const src=(d.sources||[]).map(x=>'《'+x.title+'》'+x.date).join(' · ');
   add(d.answer||'答不上来，稍后再试。','ai',src?'依据：'+src:'');
  }catch(e){wait.textContent='网络不太顺，稍后再问我。'}}
