@@ -62,12 +62,12 @@ return new Response(JSON.stringify(obj), { status, headers: { 'content-type': 'a
 const FAST = [
 [/(联系方式|怎么联系|联系你|邮箱|微信号|电话号码|手机号)/, '公开联系走公司官网 euodo.com，上面有公司联系方式；他的私人电话和微信不在站上公开。你要找他本人，把事情发给我，我记下转给他。'],
 [/(家里几|几口人|家里有几|家庭成员|一家几)/, '一家四口：他、妻子和两个女儿。父母和妹妹不住在一起。'],
-[/(做什么工作|干什么的|什么职业|工作是什么|在哪上班)/, '他在乐清做电力金具外贸，强项是变电金具和管母线硬件，产品和报价看公司官网 euodo.com。工作之外陪家人、折腾 NAS 和网络。'],
-[/(你是谁|介绍一下|郑旭锦是谁|这是谁)/, '我是郑旭锦的秘书 Muse，在他的个人站 cnl.cc 代答。他在乐清做电力金具外贸，这个站记生活也记想法，不卖东西；旧博客 325 篇已加密码，只给熟人看。'],
-[/(旧博客|博客密码|文章.*密码|怎么看.*文章)/, '旧博客（素錦齋 325 篇）已加密码，只给熟人看，密码向本人要。登录后我也能依据那 325 篇陪你聊并附出处。'],
-[/(euodo|公司官网|什么公司|卖什么|产品有哪些)/i, '公司是 EUODO，做电力金具，强项是变电金具和管母线硬件，产品和联系方式都在 euodo.com。这个个人站不卖东西，只记生活和想法。'],
+[/(做什么工作|干什么的|什么职业|工作是什么|在哪上班)/, '他从事电力金具、电缆及附件的出口业务，产品和报价看公司官网 euodo.com。平时带娃、喝酒、折腾 NAS 和网络。'],
+[/(你是谁|介绍一下|郑旭锦是谁|这是谁)/, '我是郑旭锦的秘书 Muse，在他的个人站 cnl.cc 代答。这个站记生活也记想法。'],
+[/(旧博客|博客密码|文章.*密码|怎么看.*文章)/, '旧博客需要密码。登录后，我可以依据旧博客里的文章陪你聊并附出处；没写过的、太私人的，我还是会转给本人。'],
+[/(euodo|公司官网|什么公司|卖什么|产品有哪些)/i, '公司是 EUODO，做电力金具、电缆及附件出口，产品和联系方式都在 euodo.com。'],
 [/(哪里人|住在哪|住哪|在哪个城市|老家)/, '他在乐清生活工作。具体住址不在站上公开。'],
-[/(爱好|喜欢什么|平时干嘛|折腾什么)/, '陪家人之外，喜欢折腾 NAS、网络和各种小设备，也写点生活和想法，都在这个站里。'],
+[/(爱好|喜欢什么|平时干嘛|折腾什么)/, '平时带娃、喝酒、折腾 NAS 和网络，也写点生活和想法。'],
 [/^(你好|您好|hi|hello|在吗)[!！。?？\s]*$/i, '你好，我是郑旭锦的秘书 Muse。他不在时我陪你聊聊——工作、生活、折腾都行，太私人的我记下转给他本人。'],
 ];
 async function modelCall(env, messages, maxTokens) {
@@ -144,22 +144,22 @@ if (!authed) {
 // Public mode: old blog is password-protected, never retrieve from it.
 if (/(妹妹|姐姐|弟弟|哥哥|父母|父亲|母亲|妻子|老婆|女儿|儿子|孩子|结婚|感情|前任)/.test(q)) {
 if (waitUntil) waitUntil(logForward(env, q, 'unanswered-public'));
-return json({ answer: '这个在旧博客里，而旧博客现在加了密码只给熟人看，我不能代答。已经记下转给本人了；有密码的话先在存档页登录，再来问我就能聊。', sources: [], forwarded: true});
+return json({ answer: '这个我不能代答，已经记下转给本人了。', sources: [], forwarded: true});
 }
-const PUBLIC_FACTS = '郑旭锦在乐清，白天做电力金具外贸（变电金具和管母线硬件是强项，产品报价去公司官网 EUODO），其余时间陪家人、折腾 NAS 和网络。个人站 cnl.cc 记生活也记想法，不卖东西。旧博客（素錦齋 325 篇）已加密码只给熟人看，密码向本人要。';
+const PUBLIC_FACTS = '郑旭锦在乐清，从事电力金具、电缆及附件的出口业务，产品报价去公司官网 EUODO。平时带娃、喝酒、折腾 NAS 和网络。个人站 cnl.cc 记生活也记想法。';
 const sysPub = `你是郑旭锦的秘书 Muse，在他的个人站 cnl.cc 代答访客。旧博客已密码保护，你只能依据下面公开信息回答，绝不透露或猜测旧博客里的私人内容（家人细节、感情、早年生活等）。
 公开信息：${PUBLIC_FACTS}
 规则：能用公开信息答的简短自然答（2-4句）；涉及旧博客内容或私人细节的，只输出标记 [[FORWARD]]，不要解释、不要猜。不要提模型。`;
 if (body.stream) {
 try { return await modelStream(env, [{ role: 'system', content: sysPub}, { role: 'user', content: q}], 200,
-'这个在旧博客里，而旧博客现在加了密码只给熟人看，我不能代答。已经记下转给本人了；有密码的话先在存档页登录，再来问我就能聊。', '', waitUntil, q); }
+'这个我不能代答，已经记下转给本人了。', '', waitUntil, q); }
 catch (e) { return json({ answer: '我这边一时答不上来，已经记下转给本人了。', sources: [], forwarded: true}); }
 }
 let ans = '';
 try { ans = await modelCall(env, [{ role: 'system', content: sysPub}, { role: 'user', content: q}], 200); } catch (e) { ans = ''; }
 if (!ans || ans.includes('[[FORWARD]]')) {
 const logged = true; if (waitUntil) waitUntil(logForward(env, q, 'unanswered-public')); else await logForward(env, q, 'unanswered-public');
-return json({ answer: '这个在旧博客里，而旧博客现在加了密码只给熟人看，我不能代答。' + (logged ? '已经记下转给本人了；有密码的话先在存档页登录，再来问我就能聊。' : ''), sources: [], forwarded: logged});
+return json({ answer: '这个我不能代答。' + (logged ? '已经记下转给本人了。' : ''), sources: [], forwarded: logged});
 }
 return json({ answer: ans, sources: [], forwarded: false});
 }

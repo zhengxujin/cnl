@@ -35,7 +35,7 @@ input{width:100%;box-sizing:border-box;padding:14px 16px;border:1px solid #ddd2b
 button{width:100%;padding:14px;border:0;border-radius:12px;background:#b07d4f;color:#fff;font-size:16px;font-weight:700;cursor:pointer}
 .err{color:#b03a2e;font-size:13px}a{color:#b07d4f}</style></head><body>
 <div class="box"><h1>素錦齋 · 旧博客</h1>
-<p>这些是早年写下的生活记录，只给熟人看。请输入密码，密码向郑旭锦本人要。</p>
+<p>请输入密码。</p>
 ${err ? '<p class="err">密码不对，再试一次。</p>' : ''}
 <form method="POST" action="/login">
 <input type="hidden" name="next" value="${next.replace(/"/g, '&quot;')}">
