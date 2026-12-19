@@ -1,0 +1,24 @@
+---
+import Base from "../../../layouts/Base.astro";
+import LifeList from "../../../components/LifeList.astro";
+import { getLifePosts, PAGE_SIZE } from "../../../lib/life";
+
+export async function getStaticPaths() {
+  const posts = await getLifePosts();
+  const totalPages = Math.ceil(posts.length / PAGE_SIZE);
+  return Array.from({ length: Math.max(0, totalPages - 1) }, (_, i) => ({
+    params: { page: String(i + 2) },
+    props: { page: i + 2, totalPages },
+  }));
+}
+const { page, totalPages } = Astro.props;
+const posts = await getLifePosts();
+---
+<Base title={`生活 · 第 ${page} 页 — CNL Moments`} description="郑旭锦的生活记录。">
+<div class="wrap">
+<nav><div class="logo">CNL Moments</div><div class="nav"><a href="/">首页</a><a href="/archive.html">旧博客 🔒</a></div></nav>
+<h2>生活</h2><div class="hint">共 {posts.length} 篇</div>
+<LifeList posts={posts.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE)} page={page} totalPages={totalPages} />
+<footer>CNL Moments · 郑旭锦的个人站</footer>
+</div>
+</Base>

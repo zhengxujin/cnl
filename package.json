@@ -1,8 +1,1 @@
-{
-  "name": "cnl",
-  "version": "1.0.0",
-  "private": true,
-  "scripts": {
-    "build": "rm -rf dist && mkdir -p dist && cp -r index.html archive.html avatar-index.json zheng-ancestral-house-qingming.jpg light-music-cover.jpg marriott-lifetime-platinum.jpg posts pages images dist/"
-  }
-}
+{"dependencies":{"astro":"^4.16.0"},"name":"cnl","private":true,"scripts":{"build":"astro build && cp -r archive.html avatar-index.json posts pages images dist/","dev":"astro dev","preview":"astro preview"},"type":"module","version":"1.0.0"}

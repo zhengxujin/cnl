@@ -1,0 +1,19 @@
+---
+import { fmtDate } from "../lib/life";
+const { posts, page = 1, totalPages = 1 } = Astro.props;
+---
+{posts.map((post) => (
+  <a class="life-card" href={`/life/${post.slug}/`}>
+    {post.data.image && <img src={post.data.image} alt={post.data.imageAlt || post.data.title} loading="lazy" />}
+    <b>{post.data.title}</b>
+    <p>{post.data.description}</p>
+    <div class="meta"><span class="tag">{post.data.tag}</span> · {fmtDate(post.data.date)}</div>
+  </a>
+))}
+{totalPages > 1 && (
+  <div class="pager">
+    {page > 1 ? <a href={page - 1 === 1 ? "/life/" : `/life/page/${page - 1}/`}>← 上一页</a> : <span>← 上一页</span>}
+    <span>{page} / {totalPages}</span>
+    {page < totalPages ? <a href={`/life/page/${page + 1}/`}>下一页 →</a> : <span>下一页 →</span>}
+  </div>
+)}

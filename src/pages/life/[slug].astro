@@ -1,0 +1,24 @@
+---
+import Base from "../../layouts/Base.astro";
+import { getLifePosts, fmtDate } from "../../lib/life";
+
+export async function getStaticPaths() {
+  const posts = await getLifePosts();
+  return posts.map((post) => ({ params: { slug: post.slug }, props: { post } }));
+}
+const { post } = Astro.props;
+const { Content } = await post.render();
+---
+<Base title={`${post.data.title} — CNL Moments`} description={post.data.description}>
+<div class="wrap">
+<nav><div class="logo">CNL Moments</div><div class="nav"><a href="/">首页</a><a href="/life/">生活</a><a href="/archive.html">旧博客 🔒</a></div></nav>
+<article class="article">
+<h2>{post.data.title}</h2>
+<div class="meta"><span class="tag">{post.data.tag}</span> · {fmtDate(post.data.date)}</div>
+{post.data.image && <p><a href={post.data.image} target="_blank" rel="noopener"><img src={post.data.image} alt={post.data.imageAlt || post.data.title} /></a></p>}
+<div class="body"><Content /></div>
+<p><a class="backlink" href="/life/">← 回生活列表</a></p>
+</article>
+<footer>CNL Moments · 郑旭锦的个人站</footer>
+</div>
+</Base>

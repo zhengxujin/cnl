@@ -1,161 +1,86 @@
 ---
-import { getCollection } from "astro:content";
-import Container from "@components/Container.astro";
-import PageLayout from "@layouts/PageLayout.astro";
-import ArrowCard from "@components/ArrowCard.astro";
-import Link from "@components/Link.astro";
-import { dateRange } from "@lib/utils";
-import { SITE, HOME, SOCIALS } from "@consts";
-
-const blog = (await getCollection("blog"))
-  .filter(post => !post.data.draft)
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
-  .slice(0,SITE.NUM_POSTS_ON_HOMEPAGE);
-
-const projects = (await getCollection("projects"))
-  .filter(project => !project.data.draft)
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
-  .slice(0,SITE.NUM_PROJECTS_ON_HOMEPAGE);
-
-const allwork = (await getCollection("work"))
-  .sort((a, b) => new Date(b.data.dateStart).valueOf() - new Date(a.data.dateStart).valueOf())
-  .slice(0,SITE.NUM_WORKS_ON_HOMEPAGE);
-
-const work = await Promise.all(
-  allwork.map(async (item) => {
-    const { Content } = await item.render();
-    return { ...item, Content };
-  })
-);
-
+import Base from "../layouts/Base.astro";
+import LifeList from "../components/LifeList.astro";
+import { getLifePosts } from "../lib/life";
+const latest = (await getLifePosts()).slice(0, 5);
 ---
+<Base>
 
-<PageLayout title={HOME.TITLE} description={HOME.DESCRIPTION}>
-  <Container>
-    <h4 class="animate font-semibold text-black dark:text-white">
-      Hi, I'm Zheng Xujin 👋🏻
-    </h4>
-    <div class="space-y-16">
-      <section>
-        <article class="space-y-4">
-          <p class="animate">
-            I am engaged in power fittings business and international export trade, based in Yueqing, China.
-          </p>
-          <p class="animate">
-            I focus on global business cooperation, overseas customer development and electrical product supply.
-          </p>
-          <p>I am engaged in power fittings business and international export trade, based in Yueqing, China.</p>
-          <p>My Import & Export company: <strong>YUEQING CITY MISON IMPORT AND EXPORT CO., LTD.</strong> & Factory: <strong>YODO ELECTRIC CO., LTD.</strong></p>
-          <p style="font-size: 1.1em; font-weight: 600; margin: 12px 0;">Registered Trademark: EUODO®</p>
-          <p>I focus on global business cooperation, overseas customer development and complete electrical product supply solutions.</p>
-          <p>For online catalog and business inquiries: <a href="https://www.made-in-china.com/showroom/yodoele" target="_blank" rel="noopener noreferrer">Made-in-China Official Store</a></p>          <p class="animate">
-            I am also a tech enthusiast, interested in NAS, network deployment, domain management and personal website building.
-          </p>
-        </article>
-      </section>
+<div id="home" class="wrap">
+<nav><div class="logo">CNL Moments</div><div class="nav"><a href="archive.html">旧博客 🔒</a><a href="#" onclick="openChat();return false">问分身</a></div></nav>
+<section class="hero">
+<div class="kicker">YUEQING · 记录生活与想法</div>
+<h1>记生活，也记想法。</h1>
+<p class="sub">我是郑旭锦，在乐清。平时带娃、喝酒、折腾 NAS 和网络、想些有的没的。这个站就是一个真实的人留下的痕迹。</p>
+<p class="workline">从事电力金具、电缆及附件的出口业务。Power fittings, cables and accessories, exported from China.</p>
+<div class="music" id="music">
+<button class="music-row" id="musicToggle" aria-expanded="false" onclick="toggleMusic()">
+<span><b>🎵 轻音乐</b><small>我刚攒的一个歌单，有兴趣点开听听。</small></span>
+<span class="switch" aria-hidden="true"></span>
+</button>
+<div class="music-body">
+<div id="playerSlot"></div>
+<div class="music-actions">
+<a href="spotify:playlist:1cnNFMzuoMFfrhtrH8HwDI">▶ 在 Spotify App 打开</a>
+</div>
+<div class="music-note">播放器出来后点里面的播放键就能听；国内网络连不上 Spotify 时听不了，手机装了 Spotify 也可以点绿色按钮在 App 打开。</div>
+</div>
+</div>
+</section>
 
-      <section class="animate space-y-6">
-        <div class="flex flex-wrap gap-y-2 items-center justify-between">
-          <h5 class="font-semibold text-black dark:text-white">
-            Latest posts
-          </h5>
-          <Link href="/blog">
-            See all posts
-          </Link>
-        </div>
-        <ul class="flex flex-col gap-4">
-          {blog.map(post => (
-            <li>
-              <ArrowCard entry={post} />
-            </li>
-          ))}
-        </ul>
-      </section>
+<h2>生活</h2><div class="hint">旅行 · 家里 · 祖屋</div>
+<LifeList posts={latest} />
+<a class="more" href="/life/">全部生活记录 →</a>
+<h2 id='archive'>素錦齋 · 旧博客</h2><div class='hint'>从 WordPress 迁来的 325 篇，2005–2026</div>
+<div class="post"><b>🔒 已加密码，只给熟人看</b><p>早年写下的生活记录，太私人了，就不公开了。熟人向我本人要密码，<a href='archive.html' style='color:#b07d4f'>从这里进去 →</a></p><div class='meta'><span class='tag'>素錦齋</span> · 密码保护</div></div>
+<div class="ask">
+<p><b>找不到我？先问我的分身。</b><br>它读过我写下的生活和想法，替我聊聊；答不了的、太私人的，会转给我本人。</p>
+<button onclick="openChat()">和我的分身聊聊 →</button>
+<div class="chips">
+<button class="chip" onclick="openChat('你平时喜欢折腾什么？')">你平时喜欢折腾什么？</button>
+<button class="chip" onclick="openChat('为什么建这个网站？')">为什么建这个网站？</button>
+<button class="chip" onclick="openChat('你做什么工作？')">你做什么工作？</button>
+</div></div>
+<footer>CNL Moments · 郑旭锦的个人站<br>旧博客存档见上 · 公司信息见 EUODO 官网</footer>
+</div>
 
-      <section class="animate space-y-6">
-        <div class="flex flex-wrap gap-y-2 items-center justify-between">
-          <h5 class="font-semibold text-black dark:text-white">
-            Work Experience
-          </h5>
-          <Link href="/work">
-            See all work
-          </Link>
-        </div>
-        <ul class="flex flex-col space-y-4">
-          {work.map(entry => (
-            <li>
-              <div class="text-sm opacity-75">
-                {dateRange(entry.data.dateStart, entry.data.dateEnd)}
-              </div>
-              <div class="font-semibold text-black dark:text-white">
-                {entry.data.company}
-              </div>
-              <div class="text-sm opacity-75">
-                {entry.data.role}
-              </div>
-              <article>
-                <entry.Content />
-              </article>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section class="animate space-y-6">
-        <div class="flex flex-wrap gap-y-2 items-center justify-between">
-          <h5 class="font-semibold text-black dark:text-white">
-            Recent projects
-          </h5>
-          <Link href="/projects">
-            See all projects
-          </Link>
-        </div>
-        <ul class="flex flex-col gap-4">
-          {projects.map(project => (
-            <li>
-              <ArrowCard entry={project} />
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section class="animate space-y-4">
-        <h5 class="font-semibold text-black dark:text-white">
-          Let's Connect
-        </h5>
-        <article>
-          <p>
-            Feel free to contact me for business cooperation or technical communication.
-          </p>
-        </article>
-        <ul class="flex flex-wrap gap-2">
-          {SOCIALS.map(SOCIAL => (
-            <li class="flex gap-x-2 text-nowrap">
-              <Link href={SOCIAL.HREF} external aria-label={`${SITE.NAME} on ${SOCIAL.NAME}`}>
-                {SOCIAL.NAME}
-              </Link>
-              {"/"}
-            </li>
-          ))}
-          <li class="flex gap-x-2 text-nowrap">
-            <Link href="https://euodo.com" external aria-label="Company Official Site">
-              Company
-            </Link>
-            {"/"}
-          </li>
-          <li class="flex gap-x-2 text-nowrap">
-            <Link href="https://wa.me/8613868791888" external aria-label="WhatsApp Business">
-              WhatsApp
-            </Link>
-            {"/"}
-          </li>
-          <li class="line-clamp-1">
-            <Link href={`mailto:${SITE.EMAIL}`} aria-label={`Email ${SITE.NAME}`}>
-              Email
-            </Link>
-          </li>
-        </ul>
-      </section>
-    </div>
-  </Container>
-</PageLayout>
+<div id="chat">
+<div class="chat-head"><button class="back" onclick="closeChat()">← 返回</button><div class="avatar">郑</div><div><b>郑旭锦的分身</b><small>秘书 Muse 代答 · 依据他写下的生活与想法</small></div></div>
+<div class="msgs" id="msgs"></div>
+<div class="inputbar"><div class="inputrow"><input id="q" placeholder="聊点什么…（回车发送）" onkeydown="if(event.key==='Enter')send()"><button class="send" onclick="send()">发送</button></div>
+<div class="note">旧博客已加密码：登录后我能依据 325 篇代答并附出处；未登录只聊公开信息，太私人的记下转本人。</div></div>
+</div>
+<script is:inline>
+const msgs=document.getElementById('msgs');
+function add(t,c,s){const d=document.createElement('div');d.className='msg '+c;d.textContent=t;if(s){const e=document.createElement('div');e.className='src';e.textContent=s;d.appendChild(e)}msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight}
+async function ask(q){add(q,'me');const wait=document.createElement('div');wait.className='msg ai';wait.textContent='想一想…';msgs.appendChild(wait);msgs.scrollTop=msgs.scrollHeight;
+ try{const ctl=new AbortController();setTimeout(()=>ctl.abort(),20000);const r=await fetch('/api/chat',{method:'POST',signal:ctl.signal,headers:{'content-type':'application/json'},body:JSON.stringify({q,stream:true})});
+  if((r.headers.get('content-type')||'').includes('text/plain')&&r.body){wait.textContent='';const rd=r.body.getReader(),dec=new TextDecoder();let txt='';
+   while(true){const{done,value}=await rd.read();if(done)break;txt+=dec.decode(value,{stream:true});wait.textContent=txt;msgs.scrollTop=msgs.scrollHeight}
+   if(!txt)wait.textContent='答不上来，稍后再试。';
+  }else{const d=await r.json();wait.remove();const src=(d.sources||[]).map(x=>'《'+x.title+'》'+x.date).join(' · ');
+   add(d.answer||'答不上来，稍后再试。','ai',src?'依据：'+src:'');}
+ }catch(e){wait.textContent='网络不太顺，稍后再问我。'}}
+function send(){const i=document.getElementById('q'),q=i.value.trim();if(!q)return;i.value='';ask(q)}
+function openChat(q){home.style.display='none';chat.style.display='flex';
+ if(!msgs.children.length)add('你好，我是郑旭锦的分身。他不在时我陪你聊聊——生活、想法、折腾都行，太私人的转给他本人。','ai');
+ if(q)ask(q);document.getElementById('q').focus()}
+function closeChat(){chat.style.display='none';home.style.display='block'}
+let playerLoaded=false;
+function loadPlayer(){if(playerLoaded)return;playerLoaded=true;const slot=document.getElementById('playerSlot');slot.innerHTML='<div class="player-wrap" id="playerWrap"></div>';const wrap=document.getElementById('playerWrap');
+ wrap.innerHTML='<div class="player-loading">正在加载 Spotify 播放器…<br>网络慢的话要等几秒</div>';
+ const f=document.createElement('iframe');
+ f.title='轻音乐 · Spotify 歌单';f.width='100%';f.height='352';f.frameBorder='0';
+ f.allow='autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
+ f.setAttribute('allowfullscreen','');
+ f.onload=()=>{const l=wrap.querySelector('.player-loading');if(l)l.remove()};
+ f.src='https://open.spotify.com/embed/playlist/1cnNFMzuoMFfrhtrH8HwDI?utm_source=generator&theme=0';
+ wrap.appendChild(f);
+ setTimeout(()=>{const l=wrap.querySelector('.player-loading');
+  if(l)l.innerHTML='播放器还没出来，多半是网络连不上 Spotify。<br>国内网络连不上 Spotify 时听不了，点绿色按钮在 Spotify App 打开试试。'},12000);}
+function toggleMusic(){const m=document.getElementById('music'),open=m.classList.toggle('open');
+ document.getElementById('musicToggle').setAttribute('aria-expanded',open);
+ if(open)loadPlayer();else{document.getElementById('playerSlot').innerHTML='';playerLoaded=false}}
+const home=document.getElementById('home'),chat=document.getElementById('chat');
+</script>
+</Base>
