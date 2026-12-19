@@ -108,15 +108,15 @@ const t = line.trim(); if (!t.startsWith('data:')) continue;
 const data = t.slice(5).trim(); if (data === '[DONE]') continue;
 try { const d = JSON.parse(data); acc += d.choices?.[0]?.delta?.content || ''; } catch {}
 }
+acc = acc.replaceAll('[[FORWARD]]', '');
 if (!decided) {
-if (acc.includes('[[FORWARD]]')) { decided = true; forwarded = true; controller.enqueue(enc.encode(forwardAnswer)); acc = ''; return; }
-if (acc.length >= 24) { decided = true; controller.enqueue(enc.encode(acc)); acc = ''; }
+if (acc.length >= 8 && !'[[FORWARD]]'.startsWith(acc.trim())) { decided = true; controller.enqueue(enc.encode(acc)); acc = ''; }
 } else if (!forwarded && acc) { controller.enqueue(enc.encode(acc)); acc = ''; }
 },
 flush(controller) {
 clearTimeout(timer);
 if (!decided) {
-if (!acc || acc.includes('[[FORWARD]]')) { forwarded = true; controller.enqueue(enc.encode(forwardAnswer)); }
+if (!acc.trim()) { forwarded = true; controller.enqueue(enc.encode(forwardAnswer)); }
 else controller.enqueue(enc.encode(acc));
 }
 if (forwarded && waitUntil) waitUntil(logForward(env, q, 'unanswered-stream'));
