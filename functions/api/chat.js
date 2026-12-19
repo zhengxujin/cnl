@@ -43,6 +43,16 @@ await env.AVATAR_LOG.put('fwd:' + id, JSON.stringify({ q, reason, at: new Date()
 return true;
 }
 
+async function isAuthed(request, env) {
+if (!env.BLOG_PASSWORD) return false;
+const data = new TextEncoder().encode('cnl-blog-v1:' + env.BLOG_PASSWORD);
+const buf = await crypto.subtle.digest('SHA-256', data);
+const t = [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
+const c = request.headers.get('cookie') || '';
+for (const part of c.split(';')) { const [k, ...v] = part.trim().split('='); if (k === 'cnl_blog') return v.join('=') === t; }
+return false;
+}
+
 function json(obj, status = 200) {
 return new Response(JSON.stringify(obj), { status, headers: { 'content-type': 'application/json; charset=utf-8'}});
 }
@@ -58,8 +68,34 @@ const logged = await logForward(env, q, 'private');
 return json({ answer: '这个太私人或涉及报价，我不能代答。' + (logged? '已经记下，转给本人了。': ''), sources: [], forwarded: logged});
 }
 
+const authed = await isAuthed(request, env);
+if (!authed) {
+// Public mode: old blog is password-protected, never retrieve from it.
+const PUBLIC_FACTS = '郑旭锦在乐清，白天做电力金具外贸（变电金具和管母线硬件是强项，产品报价去公司官网 EUODO），其余时间陪家人、折腾 NAS 和网络。个人站 cnl.cc 记生活也记想法，不卖东西。旧博客（素錦齋 325 篇）已加密码只给熟人看，密码向本人要。';
+const sysPub = `你是郑旭锦的秘书 Muse，在他的个人站 cnl.cc 代答访客。旧博客已密码保护，你只能依据下面公开信息回答，绝不透露或猜测旧博客里的私人内容（家人细节、感情、早年生活等）。
+公开信息：${PUBLIC_FACTS}
+规则：能用公开信息答的简短自然答（2-4句）；涉及旧博客内容或私人细节的，只输出标记 [[FORWARD]]，不要解释、不要猜。不要提模型。`;
+let ans = '';
+try {
+const r = await fetch('https://api.siliconflow.cn/v1/chat/completions', {
+method: 'POST',
+headers: { 'content-type': 'application/json', authorization: 'Bearer ' + env.SILICONFLOW_API_KEY},
+body: JSON.stringify({ model: env.AVATAR_MODEL || 'Qwen/Qwen3-14B', temperature: 0.3, max_tokens: 300,
+messages: [{ role: 'system', content: sysPub}, { role: 'user', content: q}] }),
+});
+if (!r.ok) throw new Error('model ' + r.status);
+const d = await r.json();
+ans = (d.choices?.[0]?.message?.content || '').trim();
+} catch (e) { ans = ''; }
+if (!ans || ans.includes('[[FORWARD]]')) {
+const logged = await logForward(env, q, 'unanswered-public');
+return json({ answer: '这个在旧博客里，而旧博客现在加了密码只给熟人看，我不能代答。' + (logged ? '已经记下转给本人了；有密码的话先在存档页登录，再来问我就能聊。' : ''), sources: [], forwarded: logged});
+}
+return json({ answer: ans, sources: [], forwarded: false});
+}
+
 if (!INDEX) {
-const r = await fetch(new URL('/avatar-index.json', request.url), { cf: { cacheTtl: 3600}});
+const r = await fetch(new URL('/avatar-index.json', request.url), { headers: { 'x-cnl-internal': env.BLOG_PASSWORD || '' }, cf: { cacheTtl: 3600}});
 if (!r.ok) return json({ error: 'index unavailable'}, 503);
 INDEX = await r.json();
 }
