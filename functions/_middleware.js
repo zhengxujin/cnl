@@ -1,6 +1,6 @@
 // Password gate for the old blog (archive/posts/pages/images/avatar index).
 // Homepage and /api/chat stay public; chat itself restricts answers without cookie.
-const PROTECTED = [/^\/archive\.html$/, /^\/posts\//, /^\/pages\//, /^\/images\//, /^\/avatar-index\.json$/];
+const PROTECTED = [/^\/archive(\.html)?$/, /^\/posts\//, /^\/pages\//, /^\/images\//, /^\/avatar-index(\.json)?$/];
 
 async function token(pw) {
   const data = new TextEncoder().encode('cnl-blog-v1:' + pw);
