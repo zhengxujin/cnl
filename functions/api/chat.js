@@ -142,6 +142,10 @@ return json({ answer: '这个太私人或涉及报价，我不能代答。' + (l
 const authed = await isAuthed(request, env);
 if (!authed) {
 // Public mode: old blog is password-protected, never retrieve from it.
+if (/(妹妹|姐姐|弟弟|哥哥|父母|父亲|母亲|妻子|老婆|女儿|儿子|孩子|结婚|感情|前任)/.test(q)) {
+if (waitUntil) waitUntil(logForward(env, q, 'unanswered-public'));
+return json({ answer: '这个在旧博客里，而旧博客现在加了密码只给熟人看，我不能代答。已经记下转给本人了；有密码的话先在存档页登录，再来问我就能聊。', sources: [], forwarded: true});
+}
 const PUBLIC_FACTS = '郑旭锦在乐清，白天做电力金具外贸（变电金具和管母线硬件是强项，产品报价去公司官网 EUODO），其余时间陪家人、折腾 NAS 和网络。个人站 cnl.cc 记生活也记想法，不卖东西。旧博客（素錦齋 325 篇）已加密码只给熟人看，密码向本人要。';
 const sysPub = `你是郑旭锦的秘书 Muse，在他的个人站 cnl.cc 代答访客。旧博客已密码保护，你只能依据下面公开信息回答，绝不透露或猜测旧博客里的私人内容（家人细节、感情、早年生活等）。
 公开信息：${PUBLIC_FACTS}
