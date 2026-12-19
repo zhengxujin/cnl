@@ -7,7 +7,7 @@ const latest = (await getLifePosts()).slice(0, 5);
 <Base>
 
 <div id="home" class="wrap">
-<nav><div class="logo">CNL Moments</div><div class="nav"><a href="archive.html">旧博客 🔒</a><a href="#" onclick="openChat();return false">问分身</a></div></nav>
+<nav><div class="logo">CNL Moments</div><div class="nav"><a href="#" onclick="openChat();return false">问分身</a></div></nav>
 <section class="hero">
 <div class="kicker">YUEQING · 记录生活与想法</div>
 <h1>记生活，也记想法。</h1>
@@ -31,8 +31,6 @@ const latest = (await getLifePosts()).slice(0, 5);
 <h2>生活</h2><div class="hint">旅行 · 家里 · 祖屋</div>
 <LifeList posts={latest} />
 <a class="more" href="/life/">全部生活记录 →</a>
-<h2 id='archive'>素錦齋 · 旧博客</h2><div class='hint'>从 WordPress 迁来的 325 篇，2005–2026</div>
-<div class="post"><b>🔒 已加密码，只给熟人看</b><p>早年写下的生活记录，太私人了，就不公开了。熟人向我本人要密码，<a href='archive.html' style='color:#b07d4f'>从这里进去 →</a></p><div class='meta'><span class='tag'>素錦齋</span> · 密码保护</div></div>
 <div class="ask">
 <p><b>找不到我？先问我的分身。</b><br>它读过我写下的生活和想法，替我聊聊；答不了的、太私人的，会转给我本人。</p>
 <button onclick="openChat()">和我的分身聊聊 →</button>
@@ -41,14 +39,14 @@ const latest = (await getLifePosts()).slice(0, 5);
 <button class="chip" onclick="openChat('为什么建这个网站？')">为什么建这个网站？</button>
 <button class="chip" onclick="openChat('你做什么工作？')">你做什么工作？</button>
 </div></div>
-<footer>CNL Moments · 郑旭锦的个人站<br>旧博客存档见上 · 公司信息见 EUODO 官网</footer>
+<footer>CNL Moments · 郑旭锦的个人站 · <a href="/archive.html">素錦齋</a></footer>
 </div>
 
 <div id="chat">
 <div class="chat-head"><button class="back" onclick="closeChat()">← 返回</button><div class="avatar">郑</div><div><b>郑旭锦的分身</b><small>秘书 Muse 代答 · 依据他写下的生活与想法</small></div></div>
 <div class="msgs" id="msgs"></div>
 <div class="inputbar"><div class="inputrow"><input id="q" placeholder="聊点什么…（回车发送）" onkeydown="if(event.key==='Enter')send()"><button class="send" onclick="send()">发送</button></div>
-<div class="note">旧博客已加密码：登录后我能依据 325 篇代答并附出处；未登录只聊公开信息，太私人的记下转本人。</div></div>
+<div class="note">太私人的记下转本人。</div></div>
 </div>
 <script is:inline>
 const msgs=document.getElementById('msgs');
