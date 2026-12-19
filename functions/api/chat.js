@@ -1,4 +1,4 @@
-// CNL avatar backend: keyword retrieval over 325 public blog posts + cheap LLM.
+// CNL avatar backend: keyword retrieval over 324 public blog posts + cheap LLM.
 // Private / unanswerable questions are logged to KV (AVATAR_LOG) as forwarded.
 let INDEX = null;
 
