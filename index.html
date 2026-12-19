@@ -96,14 +96,10 @@ input{flex:1;padding:14px 18px;border:1px solid #ddd2bf;border-radius:999px;font
 </ol>
 <div class="music-actions">
 <a href="spotify:playlist:1cnNFMzuoMFfrhtrH8HwDI">▶ 在 Spotify App 打开</a>
-<button type="button" id="copyBtn" onclick="copyPlaylist()">复制歌单链接</button>
-</div>
-<div class="music-actions">
-<a href="https://open.spotify.com/playlist/1cnNFMzuoMFfrhtrH8HwDI" target="_blank" rel="noopener" style="background:#f1e9db;color:#6f6455">网页打开（需能连 Spotify）</a>
-<button type="button" onclick="loadPlayer(true)">尝试内嵌播放</button>
+<button type="button" onclick="loadPlayer(true)">直接播放</button>
 </div>
 <div id="playerSlot"></div>
-<div class="music-note">实测：国内直连 Spotify 会被重置，内嵌播放器和网页版在国内直连下必然空白，所以默认不再自动加载它们。手机装了 Spotify 时点绿色按钮走 App 深链；没装或网络不通时，先看上面的曲目，复制链接到能连 Spotify 的网络再打开。</div>
+<div class="music-note">手机装了 Spotify 点绿色按钮在 App 打开；想就在这一页听，点「直接播放」。</div>
 </div>
 </div>
 </section>
@@ -142,7 +138,6 @@ function openChat(q){home.style.display='none';chat.style.display='flex';
  if(q)ask(q);document.getElementById('q').focus()}
 function closeChat(){chat.style.display='none';home.style.display='block'}
 let playerLoaded=false;
-function copyPlaylist(){const url='https://open.spotify.com/playlist/1cnNFMzuoMFfrhtrH8HwDI';const b=document.getElementById('copyBtn');const done=()=>{b.textContent='已复制 ✓';setTimeout(()=>b.textContent='复制歌单链接',2000)};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(done).catch(()=>prompt('复制这个链接：',url))}else{prompt('复制这个链接：',url)}}
 function loadPlayer(force){const slot=document.getElementById('playerSlot');slot.innerHTML='<div class="player-wrap" id="playerWrap"></div>';const wrap=document.getElementById('playerWrap');
  if(playerLoaded&&!force)return;playerLoaded=true;
  wrap.innerHTML='<div class="player-loading">正在加载 Spotify 播放器…<br>网络慢的话要等几秒</div>';
@@ -154,7 +149,7 @@ function loadPlayer(force){const slot=document.getElementById('playerSlot');slot
  f.src='https://open.spotify.com/embed/playlist/1cnNFMzuoMFfrhtrH8HwDI?utm_source=generator&theme=0&_='+(force?Date.now():'1');
  wrap.appendChild(f);
  setTimeout(()=>{const l=wrap.querySelector('.player-loading');
-  if(l)l.innerHTML='播放器还没出来，多半是网络连不上 Spotify。<br>点下面绿色按钮直接在 Spotify 播放，或点重新加载。'},12000);}
+  if(l)l.innerHTML='播放器还没出来，多半是网络连不上 Spotify。<br>点绿色按钮在 Spotify App 打开，或再点一次直接播放。'},12000);}
 function toggleMusic(){const m=document.getElementById('music'),open=m.classList.toggle('open');
  document.getElementById('musicToggle').setAttribute('aria-expanded',open);
  /* domestic-safe: do not auto-load Spotify embed */}
